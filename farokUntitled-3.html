@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFi Terasnet - Internet Cepat & Stabil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            color: white;
+            overflow-x: hidden;
+            background: #0f2027;
+            scroll-behavior: smooth;
+        }
+        
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(15, 32, 39, 0.8);
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-weight: 700;
+            color: #00ffff;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+        
+        .section {
+            padding: 80px 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s;
+        }
+        
+        .section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero {
+            padding: 120px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: clamp(32px, 8vw, 55px);
+            text-shadow: 0 0 15px #00ffff;
+            margin-bottom: 10px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .btn-main {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            background: #25D366;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: .3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-main:hover {
+            transform: scale(1.05);
+            background: #1ebd58;
+            box-shadow: 0 0 20px #25D366;
+        }
+        
+        .paket-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px 10%;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .paket {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 35px 25px;
+            border-radius: 25px;
+            transition: .4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .paket:hover {
+            transform: translateY(-15px);
+            border-color: #00ffff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .paket.populer {
+            border: 2px solid #00ffff;
+            transform: scale(1.05);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: #00ffff;
+            color: #0f2027;
+            padding: 5px 35px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .harga {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 15px 0;
+            color: #00ffff;
+        }
+        
+        .harga span {
+            font-size: 14px;
+            font-weight: 300;
+            color: #ccc;
+        }
+        
+        .fitur-list {
+            text-align: left;
+            margin: 20px 0;
+            list-style: none;
+            min-height: 120px;
+        }
+        
+        .fitur-list li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .fitur-list li::before {
+            content: '✓';
+            color: #00ffff;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .testi-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .testi {
+            max-width: 350px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 15px;
+            font-style: italic;
+            font-size: 14px;
+        }
+        
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: .3s;
+        }
+        
+        .wa-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0.6;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .alamat {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .alamat b {
+            color: #00ffff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg"></canvas>
+
+    <header>
+        <div class="logo">⚡ TERASNET</div>
+    </header>
+
+    <section class="hero section">
+        <h1>Koneksi Tanpa Batas 🚀</h1>
+        <p>Nikmati internet rumah super cepat, stabil, dan ramah di kantong.</p>
+        <a class="btn-main" href="#pilih-paket">Lihat Paket WiFi</a>
+    </section>
+
+    <section class="section" id="pilih-paket">
+        <h2 style="font-size: 32px; margin-bottom: 10px;">Pilihan Paket Internet</h2>
+        <p style="opacity: 0.7; margin-bottom: 40px;">Pilih sesuai kebutuhan aktivitas digital Anda</p>
+
+        <div class="paket-wrap">
+            <div class="paket">
+                <h3>Hemat</h3>
+                <p>Upto 5 Mbps</p>
+                <div class="harga">Rp100K <span>/bulan</span></div>
+                <ul class="fitur-list">
+                    <li>Unlimited Tanpa FUP</li>
+                    <li>Ideal untuk 1-2 User</li>
+                    <li>Browsing & Sosmed</li>
+                    <li>Gratis Instalasi*</li>
+                </ul>
+                <a class="btn-main" href="https://api.whatsapp.com/send?phone=628139270401&text=Halo%20Terasnet,%20saya%20ingin%20pasang%20*Paket%20Hemat%20(5Mbps)*">Pesan Paket</a>
+            </div>
+
+            <div class="paket populer">
+                <div class="badge">BEST SELLER</div>
+                <h3 style="color: #00ffff;">Standar</h3>
+                <p>Upto 10 Mbps</p>
+                <div class="harga">Rp150K <span>/bulan</span></div>
+                <ul class="fitur-list">
+                    <li>Unlimited Tanpa FUP</li>
+                    <li>Ideal untuk 3-5 User</li>
+                    <li>Streaming Youtube HD</li>
+                    <li>Koneksi Lebih Stabil</li>
+                </ul>
+                <a class="btn-main" href="https://api.whatsapp.com/send?phone=628139270401&text=Halo%20Terasnet,%20saya%20ingin%20pasang%20*Paket%20Standar%20(10Mbps)*">Pesan Paket</a>
+            </div>
+
+            <div class="paket">
+                <h3>Premium</h3>
+                <p>Upto 20 Mbps</p>
+                <div class="harga">Rp250K <span>/bulan</span></div>
+                <ul class="fitur-list">
+                    <li>Unlimited Tanpa FUP</li>
+                    <li>Ideal untuk >5 User</li>
+                    <li>Gaming & Work from Home</li>
+                    <li>Prioritas Support</li>
+                </ul>
+                <a class="btn-main" href="https://api.whatsapp.com/send?phone=628139270401&text=Halo%20Terasnet,%20saya%20ingin%20pasang%20*Paket%20Premium%20(20Mbps)*">Pesan Paket</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Mengapa Terasnet?</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 30px;">
+            <div>⚡<br><b>Cepat</b></div>
+            <div>💰<br><b>Hemat</b></div>
+            <div>📶<br><b>Stabil</b></div>
+            <div>🔧<br><b>Mudah</b></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Apa Kata Mereka?</h2>
+        <div class="testi-container">
+            <div class="testi">"Internetnya stabil banget buat kerja di rumah, nggak pernah putus!" <br><br><b>- Pelanggan A</b> ⭐⭐⭐⭐⭐</div>
+            <div class="testi">"Harganya paling murah dibanding provider lain tapi kualitas jempolan." <br><br><b>- Pelanggan B</b> ⭐⭐⭐⭐⭐</div>
+        </div>
+    </section>
+
+    <div class="alamat">
+        <p><b>Kantor Pusat:</b><br> PT Terasnet Nusantara<br> Jl. Sumberayu, Pondok Dalem<br> RT 01 / RW 10</p>
+    </div>
+
+    <a class="wa-float" href="https://api.whatsapp.com/send?phone=628139270401&text=Halo%20Admin%20Terasnet,%20saya%20ingin%20tanya%20pasang%20WiFi" target="_blank">
+        <span>💬</span>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 WiFi Terasnet. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById("bg");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        for (let i = 0; i < 70; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                dx: (Math.random() - 0.5) * 0.5,
+                dy: (Math.random() - 0.5) * 0.5,
+                radius: Math.random() * 2
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#00ffff";
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+                p.x += p.dx;
+                p.y += p.dy;
+                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+
+</html>
